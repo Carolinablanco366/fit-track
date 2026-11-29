@@ -43,3 +43,12 @@ describe('fechas', () => {
     expect(fechaNumerica(d)).toBe('25/11/2026')
   })
 })
+
+describe('formatearCompacto', () => {
+  it('abrevia miles con "mil"', async () => {
+    const { formatearCompacto } = await import('./formato')
+    expect(formatearCompacto(950)).toBe('950')
+    expect(formatearCompacto(1200)).toBe('1,2 mil')
+    expect(formatearCompacto(4000)).toBe('4 mil')
+  })
+})

@@ -11,6 +11,7 @@ Es una PWA instalable en iPhone, funciona sin conexión y guarda todo localmente
 - React Router · íconos Lucide
 - Dexie.js sobre IndexedDB: todos los datos quedan en el dispositivo, sin cuentas ni nube
 - Zod para validar datos
+- Gráficos propios en SVG (sin librerías externas), con vista de tabla accesible
 - PWA con `vite-plugin-pwa`
 - Vitest + Testing Library · oxlint
 

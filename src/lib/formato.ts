@@ -80,3 +80,9 @@ export function fechaCorta(fecha: Date): string {
 export function fechaNumerica(fecha: Date): string {
   return new Intl.DateTimeFormat('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(fecha)
 }
+
+/** 1200 → "1,2 mil" (para ejes de gráficos; igual en todos los navegadores) */
+export function formatearCompacto(valor: number): string {
+  if (Math.abs(valor) < 1000) return formatearNumero(Math.round(valor * 10) / 10)
+  return `${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }).format(valor / 1000)} mil`
+}
