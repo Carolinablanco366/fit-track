@@ -6,14 +6,6 @@ const textos: Record<string, { mensaje: string; texto: string }> = {
     mensaje: 'Tu calendario de actividad',
     texto: 'Cada día entrenado se va a marcar con un tono más intenso según tu actividad.',
   },
-  '/cuerpo': {
-    mensaje: 'Peso y medidas',
-    texto: 'Registrá tu peso corporal y medidas en cm para ver su evolución.',
-  },
-  '/habitos': {
-    mensaje: 'Agua, sueño y energía',
-    texto: 'Un registro diario simple para entender cómo te sentís y cómo rendís.',
-  },
 }
 
 /** Genera las pantallas provisorias de las secciones de "Más". */

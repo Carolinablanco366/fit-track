@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router'
 
 import { AjustesPage } from '../features/ajustes/AjustesPage'
 import { AppLayout } from '../components/layout/AppLayout'
+import { CuerpoPage } from '../features/cuerpo/CuerpoPage'
 import { EjercicioDetallePage } from '../features/ejercicios/EjercicioDetallePage'
 import { EjercicioFormPage } from '../features/ejercicios/EjercicioFormPage'
 import { EjerciciosPage } from '../features/ejercicios/EjerciciosPage'
@@ -12,6 +13,7 @@ import { SesionPage } from '../features/entrenar/SesionPage'
 import { EstilosPage } from '../features/estilos/EstilosPage'
 import { EditarEntrenamientoPage } from '../features/historial/EditarEntrenamientoPage'
 import { EntrenamientoPage } from '../features/historial/EntrenamientoPage'
+import { HabitosPage } from '../features/habitos/HabitosPage'
 import { HistorialPage } from '../features/historial/HistorialPage'
 import { RecordsPage } from '../features/historial/RecordsPage'
 import { InicioPage } from '../features/inicio/InicioPage'
@@ -40,6 +42,8 @@ export const rutas: RouteObject[] = [
       { path: 'historial/:id/editar', element: <EditarEntrenamientoPage /> },
       { path: 'records', element: <RecordsPage /> },
       { path: 'ajustes', element: <AjustesPage /> },
+      { path: 'cuerpo', element: <CuerpoPage /> },
+      { path: 'habitos', element: <HabitosPage /> },
       { path: 'mas', element: <MasPage /> },
       { path: 'estilos', element: <EstilosPage /> },
       { path: 'ejercicios', element: <EjerciciosPage /> },

@@ -1,7 +1,7 @@
 import { obtenerAjustes } from '../../db/ajustes'
 import { db } from '../../db/db'
 import { diaSugerido, obtenerEnCurso } from '../../db/entrenamientos'
-import { calcularRacha, resumenSemanas } from '../../db/estadisticas'
+import { calcularRacha, claveDia, resumenSemanas } from '../../db/estadisticas'
 import { cargarAnalisis, entrenamientosTerminados } from '../../db/historial'
 import type { RecordNuevo } from '../../db/records'
 
@@ -34,7 +34,8 @@ export async function cargarInicio(hoy: Date = new Date()) {
     }
   }
 
+  const habitosHoy = (await db.habitos.get(claveDia(hoy))) ?? { fecha: claveDia(hoy) }
   const entrenoHoy = terminados.some((e) => new Date(e.inicio).toDateString() === hoy.toDateString())
-  return { ajustes, enCurso: enCurso ?? null, semanas, racha, rutina, proximo, ultimoRecord, entrenoHoy, total: terminados.length }
+  return { ajustes, habitosHoy, enCurso: enCurso ?? null, semanas, racha, rutina, proximo, ultimoRecord, entrenoHoy, total: terminados.length }
 }
 export type DatosInicio = Awaited<ReturnType<typeof cargarInicio>>

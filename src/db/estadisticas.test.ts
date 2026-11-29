@@ -98,7 +98,12 @@ describe('Ajustes', () => {
 
   it('arranca con 5–6 días por semana y 4–6 ejercicios por día', async () => {
     expect(await obtenerAjustes(base)).toEqual(AJUSTES_INICIALES)
-    expect(AJUSTES_INICIALES).toEqual({ objetivoSemanal: { min: 5, max: 6 }, ejerciciosPorDia: { min: 4, max: 6 } })
+    expect(AJUSTES_INICIALES).toEqual({
+      objetivoSemanal: { min: 5, max: 6 },
+      ejerciciosPorDia: { min: 4, max: 6 },
+      metaAguaMl: 2000,
+      metaSuenoHoras: 8,
+    })
   })
 
   it('guarda cambios y valida', async () => {

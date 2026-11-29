@@ -86,6 +86,32 @@ function FormAjustes({ inicial }: { inicial: Ajustes }) {
         </section>
 
         <section className="flex flex-col gap-3">
+          <SectionTitle>Hábitos</SectionTitle>
+          <Card className="flex flex-col items-center gap-6">
+            <NumberStepper
+              etiqueta="Meta de agua por día"
+              unidad="l"
+              decimales
+              paso={0.25}
+              min={0.5}
+              max={6}
+              valor={ajustes.metaAguaMl / 1000}
+              onChange={(l) => guardar({ metaAguaMl: Math.round(l * 1000) })}
+            />
+            <NumberStepper
+              etiqueta="Meta de sueño"
+              unidad="h"
+              decimales
+              paso={0.5}
+              min={4}
+              max={12}
+              valor={ajustes.metaSuenoHoras}
+              onChange={(h) => guardar({ metaSuenoHoras: h })}
+            />
+          </Card>
+        </section>
+
+        <section className="flex flex-col gap-3">
           <SectionTitle>Copia de seguridad</SectionTitle>
           <Card>
             <EmptyState

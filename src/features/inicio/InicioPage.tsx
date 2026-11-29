@@ -1,13 +1,14 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ChevronRight, Dumbbell, Flame, Play, Sparkles, Trophy } from 'lucide-react'
+import { ChevronRight, Droplet, Dumbbell, Flame, Moon, Play, Plus, Sparkles, Trophy, Zap } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 
 import { Logo } from '../../app/Logo'
-import { Button, Card, Chip, EmptyState, ProgressRing, SectionTitle, StatTile, useToast } from '../../components/ui'
+import { Button, Card, Chip, EmptyState, IconButton, ProgressBar, ProgressRing, SectionTitle, StatTile, useToast } from '../../components/ui'
 import { NOMBRE_GRUPO } from '../../db/catalogos'
 import { ErrorEntrenamiento, iniciarEntrenamiento } from '../../db/entrenamientos'
 import { diaDeSemana, variacion } from '../../db/estadisticas'
+import { NOMBRE_ENERGIA, sumarAgua, VASO_ML } from '../../db/habitos'
 import { NOMBRE_RECORD } from '../../db/records'
 import { cn } from '../../lib/cn'
 import { fechaLarga, fechaNumerica, formatearDuracion, formatearNumero } from '../../lib/formato'
@@ -123,6 +124,55 @@ function Proximo({ datos }: { datos: DatosInicio }) {
   )
 }
 
+function HabitosHoy({ datos }: { datos: DatosInicio }) {
+  const { habitosHoy: h, ajustes } = datos
+  const agua = h.aguaMl ?? 0
+  return (
+    <Card className="flex flex-col gap-3" aria-label="Hábitos de hoy">
+      <SectionTitle
+        accion={
+          <Link to="/habitos" className="text-pie font-semibold text-lavanda-tinta">
+            Ver todo
+          </Link>
+        }
+      >
+        Hábitos de hoy
+      </SectionTitle>
+      <div className="flex items-center gap-3">
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-lavanda-50 text-lavanda-tinta">
+          <Droplet aria-hidden size={18} strokeWidth={1.75} />
+        </span>
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <div className="flex justify-between text-pie">
+            <span className="font-semibold">Agua</span>
+            <span className="cifras text-topo-texto">
+              {formatearNumero(agua / 1000)} / {formatearNumero(ajustes.metaAguaMl / 1000)} l
+            </span>
+          </div>
+          <ProgressBar valor={agua} maximo={ajustes.metaAguaMl} etiqueta="Agua de hoy" />
+        </div>
+        <IconButton icono={Plus} etiqueta="Sumar un vaso de agua" variante="primario" tamano={40} onClick={() => void sumarAgua(h.fecha, VASO_ML)} />
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        <Link to="/habitos" className="flex items-center gap-3 rounded-interno bg-fondo px-3 py-2.5">
+          <Moon aria-hidden size={18} strokeWidth={1.75} className="shrink-0 text-lavanda-tinta" />
+          <span className="flex flex-col">
+            <span className="text-etiqueta uppercase text-topo-texto">Sueño</span>
+            <span className="cifras font-semibold">{h.suenoHoras !== undefined ? `${formatearNumero(h.suenoHoras)} h` : 'Registrar'}</span>
+          </span>
+        </Link>
+        <Link to="/habitos" className="flex items-center gap-3 rounded-interno bg-fondo px-3 py-2.5">
+          <Zap aria-hidden size={18} strokeWidth={1.75} className="shrink-0 text-lavanda-tinta" />
+          <span className="flex flex-col">
+            <span className="text-etiqueta uppercase text-topo-texto">Energía</span>
+            <span className="font-semibold">{h.energia ? NOMBRE_ENERGIA[h.energia - 1] : 'Registrar'}</span>
+          </span>
+        </Link>
+      </div>
+    </Card>
+  )
+}
+
 export function InicioPage() {
   const navigate = useNavigate()
   const hoy = new Date()
@@ -211,6 +261,8 @@ export function InicioPage() {
         <SectionTitle>Esta semana</SectionTitle>
         <SemanaEnFila dias={actual.diasEntrenados} hoy={diaDeSemana(hoy)} />
       </section>
+
+      <HabitosHoy datos={datos} />
 
       {total > 0 ? (
         <div className="grid grid-cols-2 gap-3">

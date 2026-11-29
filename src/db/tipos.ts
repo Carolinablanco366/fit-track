@@ -174,13 +174,18 @@ export type Serie = {
   completadaEn?: number
 }
 
+/** Un registro por día ("AAAA-MM-DD"). */
 export type PesoCorporal = { id: string; fecha: string; pesoKg: number }
+
+export const ZONAS_MEDIDA = ['cintura', 'cadera', 'gluteos', 'muslo', 'brazo', 'pecho'] as const
+export type ZonaMedida = (typeof ZONAS_MEDIDA)[number]
 
 export type Medidas = {
   id: string
+  /** "AAAA-MM-DD": un registro por día. */
   fecha: string
-  /** Centímetros por zona: cintura, cadera, pecho, brazo, muslo, etc. */
-  valoresCm: Partial<Record<string, number>>
+  /** Centímetros por zona. */
+  valoresCm: Partial<Record<ZonaMedida, number>>
 }
 
 export type RegistroHabitos = {

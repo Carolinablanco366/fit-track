@@ -11,6 +11,8 @@ type GraficoLineaProps = {
   formatearEje?: (v: number) => string
   descripcion: string
   alto?: number
+  /** Texto de ayuda de la lectura (por defecto, para sesiones de entrenamiento). */
+  ayuda?: string
 }
 
 const IZQ = 44
@@ -19,7 +21,14 @@ const ABAJO = 8
 const ARRIBA = 20
 
 /** Línea de una sola serie en el tiempo, con área suave, cruz de guía y detalle al tocar. */
-export function GraficoLinea({ datos, formatear, formatearEje = formatear, descripcion, alto = 180 }: GraficoLineaProps) {
+export function GraficoLinea({
+  datos,
+  formatear,
+  formatearEje = formatear,
+  descripcion,
+  alto = 180,
+  ayuda = 'Tocá el gráfico para ver cada sesión',
+}: GraficoLineaProps) {
   const id = useId()
   const [ref, ancho] = useAncho<HTMLDivElement>()
   const [elegido, setElegido] = useState<number | null>(null)
@@ -105,7 +114,8 @@ export function GraficoLinea({ datos, formatear, formatearEje = formatear, descr
         {elegido === null && puntos[ultimo] && (
           <text
             x={puntos[ultimo][0]}
-            y={puntos[ultimo][1] - 10}
+            // Si la línea baja hacia el último punto, la etiqueta va debajo; si sube, arriba.
+            y={puntos[ultimo][1] > (puntos[ultimo - 1]?.[1] ?? Infinity) ? puntos[ultimo][1] + 20 : puntos[ultimo][1] - 10}
             textAnchor={datos.length > 1 ? 'end' : 'middle'}
             className="cifras fill-carbon text-[11px] font-semibold"
           >
@@ -116,7 +126,7 @@ export function GraficoLinea({ datos, formatear, formatearEje = formatear, descr
       <Lectura
         titulo={elegido !== null ? datos[elegido]?.titulo : undefined}
         valor={elegido !== null && datos[elegido] ? formatear(datos[elegido].valor) : undefined}
-        ayuda="Tocá el gráfico para ver cada sesión"
+        ayuda={ayuda}
       />
     </div>
   )

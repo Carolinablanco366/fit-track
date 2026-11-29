@@ -15,12 +15,18 @@ export const esquemaAjustes = z.object({
   objetivoSemanal: rango(1, 7, 'Días por semana'),
   /** Ejercicios recomendados por día de rutina. */
   ejerciciosPorDia: rango(1, 15, 'Ejercicios por día'),
+  /** Meta diaria de agua en mililitros. */
+  metaAguaMl: z.number().int().min(500, { error: 'La meta de agua va de 0,5 a 6 litros' }).max(6000, { error: 'La meta de agua va de 0,5 a 6 litros' }),
+  /** Meta de horas de sueño. */
+  metaSuenoHoras: z.number().min(4, { error: 'La meta de sueño va de 4 a 12 horas' }).max(12, { error: 'La meta de sueño va de 4 a 12 horas' }),
 })
 export type Ajustes = z.output<typeof esquemaAjustes>
 
 export const AJUSTES_INICIALES: Ajustes = {
   objetivoSemanal: { min: 5, max: 6 },
   ejerciciosPorDia: { min: 4, max: 6 },
+  metaAguaMl: 2000,
+  metaSuenoHoras: 8,
 }
 
 const CLAVE = 'ajustes'
