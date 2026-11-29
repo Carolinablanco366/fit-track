@@ -3,9 +3,17 @@ import { Link } from 'react-router'
 
 import { cn } from '../../lib/cn'
 
-export function ListGroup({ children, className }: { children: React.ReactNode; className?: string }) {
+export function ListGroup({
+  children,
+  className,
+  etiqueta,
+}: {
+  children: React.ReactNode
+  className?: string
+  etiqueta?: string
+}) {
   return (
-    <ul className={cn('divide-y divide-niebla/80 overflow-hidden rounded-tarjeta bg-blanco shadow-suave', className)}>
+    <ul aria-label={etiqueta} className={cn('divide-y divide-niebla/80 overflow-hidden rounded-tarjeta bg-blanco shadow-suave', className)}>
       {children}
     </ul>
   )

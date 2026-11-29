@@ -18,10 +18,6 @@ const textos: Record<string, { mensaje: string; texto: string }> = {
     mensaje: 'Agua, sueño y energía',
     texto: 'Un registro diario simple para entender cómo te sentís y cómo rendís.',
   },
-  '/ejercicios': {
-    mensaje: 'Biblioteca de ejercicios',
-    texto: 'Unos 80 ejercicios para empezar, y la posibilidad de crear los tuyos.',
-  },
   '/ajustes': {
     mensaje: 'Ajustes',
     texto: 'Objetivo semanal, descanso por defecto y copia de seguridad de tus datos.',

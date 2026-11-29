@@ -9,8 +9,16 @@ Es una PWA instalable en iPhone, funciona sin conexión y guarda todo localmente
 - Tailwind CSS v4 con tokens de diseño propios (`src/styles/index.css`)
 - Tipografía Manrope (incluida en la app, funciona sin conexión)
 - React Router · íconos Lucide
+- Dexie.js sobre IndexedDB: todos los datos quedan en el dispositivo, sin cuentas ni nube
+- Zod para validar datos
 - PWA con `vite-plugin-pwa`
 - Vitest + Testing Library · oxlint
+
+## Datos
+
+- Esquema y relaciones: `src/db/db.ts` y `src/db/tipos.ts`.
+- Biblioteca inicial: `src/db/biblioteca/ejercicios.ts`. Al modificarla, subir `VERSION_BIBLIOTECA`:
+  la app sincroniza los cambios al abrirse, sin duplicar ni tocar los ejercicios propios.
 
 ## Desarrollo
 
