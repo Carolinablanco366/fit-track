@@ -99,6 +99,9 @@ export type Rutina = {
   id: string
   nombre: string
   notas?: string
+  /** Rutina que se usa para sugerir el próximo entrenamiento. Solo una a la vez. */
+  activa?: boolean
+  /** Oculta pero conservada porque tiene entrenamientos registrados. */
   archivada?: boolean
   creadaEn: number
   actualizadaEn: number
@@ -111,6 +114,8 @@ export type DiaRutina = {
   nombre: string
   orden: number
   grupos: GrupoMuscular[]
+  /** Días de la semana sugeridos (1 = lunes … 7 = domingo). Opcional. */
+  diasSemana?: number[]
 }
 
 /** Ejercicio planificado dentro de un día de rutina. */
@@ -120,8 +125,11 @@ export type EjercicioDia = {
   ejercicioId: string
   orden: number
   series: number
+  /** Objetivo de repeticiones (ejercicios de peso y reps o solo reps). */
   repsMin?: number
   repsMax?: number
+  /** Objetivo de duración por serie (ejercicios por tiempo). */
+  duracionSeg?: number
   descansoSeg?: number
   notas?: string
 }

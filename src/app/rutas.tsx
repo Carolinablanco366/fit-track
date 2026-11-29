@@ -10,6 +10,9 @@ import { InicioPage } from '../features/inicio/InicioPage'
 import { MasPage } from '../features/mas/MasPage'
 import { pantallasPendientes } from '../features/mas/SeccionesPendientes'
 import { ProgresoPage } from '../features/progreso/ProgresoPage'
+import { AgregarEjerciciosPage } from '../features/rutinas/AgregarEjerciciosPage'
+import { DiaPage } from '../features/rutinas/DiaPage'
+import { RutinaPage } from '../features/rutinas/RutinaPage'
 import { RutinasPage } from '../features/rutinas/RutinasPage'
 
 export const rutas: RouteObject[] = [
@@ -18,6 +21,9 @@ export const rutas: RouteObject[] = [
     children: [
       { index: true, element: <InicioPage /> },
       { path: 'rutinas', element: <RutinasPage /> },
+      { path: 'rutinas/:rutinaId', element: <RutinaPage /> },
+      { path: 'rutinas/:rutinaId/dias/:diaId', element: <DiaPage /> },
+      { path: 'rutinas/:rutinaId/dias/:diaId/agregar', element: <AgregarEjerciciosPage /> },
       { path: 'entrenar', element: <EntrenarPage /> },
       { path: 'progreso', element: <ProgresoPage /> },
       { path: 'mas', element: <MasPage /> },

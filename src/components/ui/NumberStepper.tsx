@@ -15,6 +15,8 @@ type NumberStepperProps = {
   unidad?: string
   /** Muestra teclado con coma decimal (peso) o solo enteros (repeticiones). */
   decimales?: boolean
+  /** Versión más angosta para mostrar dos selectores lado a lado. */
+  compacto?: boolean
   className?: string
 }
 
@@ -32,8 +34,10 @@ export function NumberStepper({
   max = 9999,
   unidad,
   decimales = false,
+  compacto = false,
   className,
 }: NumberStepperProps) {
+  const tamanoBoton = compacto ? 36 : 44
   const id = useId()
   const [borrador, setBorrador] = useState<string | null>(null)
 
@@ -51,14 +55,15 @@ export function NumberStepper({
       <label htmlFor={id} className="text-etiqueta uppercase text-topo-texto">
         {etiqueta}
       </label>
-      <div className="flex items-center gap-2">
+      <div className={cn('flex items-center', compacto ? 'gap-1' : 'gap-2')}>
         <IconButton
           icono={Minus}
           etiqueta={`Restar ${formatearNumero(paso)}`}
           onClick={() => onChange(limitar(valor - paso))}
           disabled={valor <= min}
+          tamano={tamanoBoton}
         />
-        <div className="flex w-22 items-baseline justify-center gap-1">
+        <div className={cn('flex items-baseline justify-center gap-1', compacto ? 'w-12' : 'w-22')}>
           <input
             id={id}
             type="text"
@@ -74,7 +79,7 @@ export function NumberStepper({
             onKeyDown={(e) => {
               if (e.key === 'Enter') e.currentTarget.blur()
             }}
-            className="cifras w-full min-w-0 bg-transparent text-center text-[1.75rem]! leading-9 font-bold tracking-tight outline-none"
+            className={`cifras w-full min-w-0 bg-transparent text-center leading-9 ${compacto ? 'text-[1.5rem]!' : 'text-[1.75rem]!'} font-bold tracking-tight outline-none`}
           />
           {unidad && <span className="text-pie text-topo-texto">{unidad}</span>}
         </div>
@@ -83,6 +88,7 @@ export function NumberStepper({
           etiqueta={`Sumar ${formatearNumero(paso)}`}
           onClick={() => onChange(limitar(valor + paso))}
           disabled={valor >= max}
+          tamano={tamanoBoton}
         />
       </div>
     </div>
