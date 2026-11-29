@@ -1,0 +1,184 @@
+@import 'tailwindcss';
+
+/*
+ * FIT BY CARO — tokens de diseño.
+ * Paleta oficial: niebla, malva, lavanda, topo + blanco y carbón.
+ * Los derivados mantienen saturación baja y aseguran contraste AA.
+ */
+@theme {
+  /* Oficiales */
+  --color-niebla: #e2e1e6;
+  --color-malva: #d7c2d5;
+  --color-lavanda: #a89bb9;
+  --color-topo: #9d9490;
+  --color-blanco: #ffffff;
+  --color-carbon: #2e2c32;
+
+  /* Derivados */
+  --color-fondo: #f4f3f6;
+  --color-lavanda-50: #f1eef5;
+  --color-lavanda-600: #9284a6;
+  --color-lavanda-tinta: #6f6385;
+  --color-malva-50: #f7f0f6;
+  --color-topo-texto: #6e6662;
+  --color-alerta: #a8606c;
+  --color-logro: #8a9a92;
+  /* Versión para texto del verde salvia (contraste AA sobre blanco y malva 50). */
+  --color-logro-tinta: #5f6f67;
+
+  /* Tipografía: Manrope en toda la interfaz */
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --text-display: 2.125rem;
+  --text-display--line-height: 2.5rem;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+
+  --text-titulo: 1.5rem;
+  --text-titulo--line-height: 1.875rem;
+  --text-titulo--letter-spacing: -0.01em;
+  --text-titulo--font-weight: 700;
+
+  --text-encabezado: 1.0625rem;
+  --text-encabezado--line-height: 1.5rem;
+  --text-encabezado--font-weight: 600;
+
+  --text-cuerpo: 0.9375rem;
+  --text-cuerpo--line-height: 1.375rem;
+
+  --text-boton: 0.9375rem;
+  --text-boton--line-height: 1.25rem;
+  --text-boton--font-weight: 600;
+
+  --text-pie: 0.8125rem;
+  --text-pie--line-height: 1.125rem;
+
+  --text-etiqueta: 0.6875rem;
+  --text-etiqueta--line-height: 0.875rem;
+  --text-etiqueta--letter-spacing: 0.08em;
+  --text-etiqueta--font-weight: 700;
+
+  /* Forma */
+  --radius-tarjeta: 1.5rem;
+  --radius-interno: 1rem;
+
+  /* Sombra única, sutil y teñida de lavanda */
+  --shadow-suave: 0 1px 2px rgb(46 44 50 / 0.04), 0 8px 24px rgb(111 99 133 / 0.08);
+
+  /* Movimiento */
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-subir: subir 280ms var(--ease-suave);
+  --animate-aparecer: aparecer 200ms ease-out;
+
+  @keyframes subir {
+    from {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--color-fondo);
+  }
+
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    font-size: var(--text-cuerpo);
+    line-height: var(--text-cuerpo--line-height);
+    font-weight: 500;
+    color: var(--color-carbon);
+    background: linear-gradient(
+      180deg,
+      var(--color-blanco) 0%,
+      var(--color-fondo) 45%,
+      var(--color-niebla) 100%
+    );
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Toques inmediatos: sin demora ni zoom por doble toque en controles. */
+  a,
+  button,
+  input,
+  label,
+  select,
+  textarea,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* iOS hace zoom en inputs menores a 16px */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility cifras {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Márgenes seguros del iPhone (notch y barra de inicio) */
+@utility pt-seguro {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+@utility pb-seguro {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/*
+ * Amplía el área táctil de controles chicos hasta ~44 pt (recomendación de
+ * Apple) sin cambiar cómo se ven.
+ */
+@utility area-toque {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
+}
+
+/* Variante para controles muy juntos: amplía solo hasta la mitad del espacio entre ellos. */
+@utility area-toque-justa {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+  }
+}
