@@ -54,11 +54,12 @@ export function HabitosPage() {
           <IconButton icono={ChevronRight} etiqueta="Día siguiente" disabled={fecha >= hoy} onClick={() => irA(moverDia(fecha, 1))} />
         </div>
 
-        {datos && (
+        {/* Solo con datos del día mostrado: evita escribir en un día con valores de otro. */}
+        {datos && datos.registro.fecha === fecha && (
           <>
             <Card className="flex flex-col gap-3" aria-label="Agua">
               <SectionTitle accion={<Droplet aria-hidden size={16} strokeWidth={1.75} className="text-lavanda-tinta" />}>Agua</SectionTitle>
-              <ControlAgua fecha={fecha} aguaMl={datos.registro.aguaMl ?? 0} metaMl={datos.ajustes.metaAguaMl} />
+              <ControlAgua key={fecha} fecha={fecha} aguaMl={datos.registro.aguaMl ?? 0} metaMl={datos.ajustes.metaAguaMl} />
             </Card>
 
             <Card className="flex flex-col gap-3" aria-label="Sueño">
@@ -68,7 +69,7 @@ export function HabitosPage() {
 
             <Card className="flex flex-col gap-3" aria-label="Energía">
               <SectionTitle accion={<Zap aria-hidden size={16} strokeWidth={1.75} className="text-lavanda-tinta" />}>Energía</SectionTitle>
-              <ControlEnergia fecha={fecha} energia={datos.registro.energia} />
+              <ControlEnergia key={fecha} fecha={fecha} energia={datos.registro.energia} />
             </Card>
 
             <Card>

@@ -16,6 +16,7 @@ import { EditarEntrenamientoPage } from '../features/historial/EditarEntrenamien
 import { EntrenamientoPage } from '../features/historial/EntrenamientoPage'
 import { HabitosPage } from '../features/habitos/HabitosPage'
 import { HistorialPage } from '../features/historial/HistorialPage'
+import { ImportarPage } from '../features/respaldo/ImportarPage'
 import { RecordsPage } from '../features/historial/RecordsPage'
 import { InicioPage } from '../features/inicio/InicioPage'
 import { MasPage } from '../features/mas/MasPage'
@@ -42,6 +43,7 @@ export const rutas: RouteObject[] = [
       { path: 'historial/:id/editar', element: <EditarEntrenamientoPage /> },
       { path: 'records', element: <RecordsPage /> },
       { path: 'ajustes', element: <AjustesPage /> },
+      { path: 'ajustes/importar', element: <ImportarPage /> },
       { path: 'calendario', element: <CalendarioPage /> },
       { path: 'cuerpo', element: <CuerpoPage /> },
       { path: 'habitos', element: <HabitosPage /> },

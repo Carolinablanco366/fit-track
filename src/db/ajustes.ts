@@ -17,6 +17,12 @@ export const esquemaAjustes = z.object({
   ejerciciosPorDia: rango(1, 15, 'Ejercicios por día'),
   /** Meta diaria de agua en mililitros. */
   metaAguaMl: z.number().int().min(500, { error: 'La meta de agua va de 0,5 a 6 litros' }).max(6000, { error: 'La meta de agua va de 0,5 a 6 litros' }),
+  /** Días sin copia de seguridad antes de mostrar el recordatorio. */
+  recordatorioCopiaDias: z
+    .number()
+    .int()
+    .min(1, { error: 'El recordatorio va de 1 a 30 días' })
+    .max(30, { error: 'El recordatorio va de 1 a 30 días' }),
   /** Meta de horas de sueño. */
   metaSuenoHoras: z.number().min(4, { error: 'La meta de sueño va de 4 a 12 horas' }).max(12, { error: 'La meta de sueño va de 4 a 12 horas' }),
 })
@@ -27,6 +33,7 @@ export const AJUSTES_INICIALES: Ajustes = {
   ejerciciosPorDia: { min: 4, max: 6 },
   metaAguaMl: 2000,
   metaSuenoHoras: 8,
+  recordatorioCopiaDias: 7,
 }
 
 const CLAVE = 'ajustes'

@@ -117,10 +117,10 @@ describe('Hábitos', () => {
     expect(await screen.findByRole('button', { name: 'Día siguiente' })).toBeDisabled()
     await u.click(screen.getByRole('button', { name: 'Día anterior' }))
     expect(await screen.findByText('Ayer')).toBeInTheDocument()
-    expect(within(screen.getByRole('region', { name: 'Agua' })).getByText('¡Meta cumplida!')).toBeInTheDocument()
-    expect(within(screen.getByRole('region', { name: 'Energía' })).getByText('Baja')).toBeInTheDocument()
+    expect(await within(await screen.findByRole('region', { name: 'Agua' })).findByText('¡Meta cumplida!')).toBeInTheDocument()
+    expect(await within(screen.getByRole('region', { name: 'Energía' })).findByText('Baja')).toBeInTheDocument()
     const semana = within(screen.getByRole('region', { name: 'Tu semana' }))
-    expect(semana.getByText('Agua: meta cumplida 1 día')).toBeInTheDocument()
+    expect(await semana.findByText('Agua: meta cumplida 1 día')).toBeInTheDocument()
   })
 
   it('Inicio suma un vaso de agua y Ajustes cambia las metas', async () => {

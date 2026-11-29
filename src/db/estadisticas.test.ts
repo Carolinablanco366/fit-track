@@ -103,6 +103,7 @@ describe('Ajustes', () => {
       ejerciciosPorDia: { min: 4, max: 6 },
       metaAguaMl: 2000,
       metaSuenoHoras: 8,
+      recordatorioCopiaDias: 7,
     })
   })
 

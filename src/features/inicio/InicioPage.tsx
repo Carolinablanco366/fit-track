@@ -13,6 +13,7 @@ import { NOMBRE_RECORD } from '../../db/records'
 import { cn } from '../../lib/cn'
 import { fechaLarga, fechaNumerica, formatearDuracion, formatearNumero } from '../../lib/formato'
 import { formatearMarca } from '../historial/consultas'
+import { AvisoCopia } from '../respaldo/AvisoCopia'
 import { cargarInicio, type DatosInicio } from './consultas'
 import { mensajeDelDia } from './mensajes'
 
@@ -219,6 +220,7 @@ export function InicioPage() {
     <div className="flex flex-col gap-5">
       {encabezado}
       {mensaje}
+      <AvisoCopia />
 
       {enCurso && (
         <Card className="flex items-center gap-3 ring-2 ring-malva">

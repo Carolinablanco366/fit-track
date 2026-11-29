@@ -21,6 +21,15 @@ Es una PWA instalable en iPhone, funciona sin conexión y guarda todo localmente
 - Biblioteca inicial: `src/db/biblioteca/ejercicios.ts`. Al modificarla, subir `VERSION_BIBLIOTECA`:
   la app sincroniza los cambios al abrirse, sin duplicar ni tocar los ejercicios propios.
 
+## Copia de seguridad
+
+- **Exportar** (Ajustes → Copia de seguridad) genera `fit-by-caro-copia-AAAA-MM-DD.json` con **todas** las tablas
+  de la base y una huella SHA-256. En iPhone abre la hoja de compartir: elegí *Guardar en Archivos* (iCloud Drive).
+- **Importar** valida el archivo (formato, versión, estructura, huella y referencias), muestra una vista previa
+  comparada con los datos actuales y pide confirmación. El reemplazo es atómico (todo o nada) y antes se guarda un
+  resguardo local para poder **deshacer**.
+- Recordatorio en Inicio cada 7 días sin copia (configurable).
+
 ## Desarrollo
 
 ```bash

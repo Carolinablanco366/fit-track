@@ -1,9 +1,9 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
-import { DatabaseBackup } from 'lucide-react'
 
-import { Card, EmptyState, NumberStepper, OptionGroup, PageHeader, SectionTitle } from '../../components/ui'
+import { Card, NumberStepper, OptionGroup, PageHeader, SectionTitle } from '../../components/ui'
 import { guardarAjustes, obtenerAjustes, type Ajustes } from '../../db/ajustes'
+import { SeccionRespaldo } from '../respaldo/SeccionRespaldo'
 
 type Rango = { min: number; max: number }
 
@@ -111,16 +111,7 @@ function FormAjustes({ inicial }: { inicial: Ajustes }) {
           </Card>
         </section>
 
-        <section className="flex flex-col gap-3">
-          <SectionTitle>Copia de seguridad</SectionTitle>
-          <Card>
-            <EmptyState
-              icono={DatabaseBackup}
-              titulo="Exportar e importar tus datos"
-              texto="Muy pronto vas a poder guardar una copia de todo en un archivo y recuperarla cuando quieras."
-            />
-          </Card>
-        </section>
+        <SeccionRespaldo />
       </div>
     </>
   )
