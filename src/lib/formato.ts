@@ -59,3 +59,24 @@ export function formatearDuracion(segundos: number): string {
   const m = min % 60
   return m === 0 ? `${h} h` : `${h} h ${m} min`
 }
+
+const capitalizar = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
+
+/** "Noviembre de 2026" */
+export function mesAnio(fecha: Date): string {
+  return capitalizar(new Intl.DateTimeFormat('es-AR', { month: 'long', year: 'numeric' }).format(fecha))
+}
+
+/** "Mié 25 nov" */
+export function fechaCorta(fecha: Date): string {
+  const partes = new Intl.DateTimeFormat('es-AR', { weekday: 'short', day: 'numeric', month: 'short' })
+    .formatToParts(fecha)
+    .filter((p) => p.type !== 'literal')
+    .map((p) => p.value.replace('.', ''))
+  return capitalizar(partes.join(' '))
+}
+
+/** "25/11/2026" para fechas de récords */
+export function fechaNumerica(fecha: Date): string {
+  return new Intl.DateTimeFormat('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(fecha)
+}

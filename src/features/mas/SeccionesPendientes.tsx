@@ -2,10 +2,6 @@ import { seccionesMas } from '../../app/navegacion'
 import { Proximamente } from '../Proximamente'
 
 const textos: Record<string, { mensaje: string; texto: string }> = {
-  '/historial': {
-    mensaje: 'Sin entrenamientos todavía',
-    texto: 'Acá vas a encontrar cada sesión con su detalle, y vas a poder editarla.',
-  },
   '/calendario': {
     mensaje: 'Tu calendario de actividad',
     texto: 'Cada día entrenado se va a marcar con un tono más intenso según tu actividad.',

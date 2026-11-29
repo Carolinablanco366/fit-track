@@ -11,6 +11,7 @@ import {
   Ruler,
   Settings,
   Sparkles,
+  Trophy,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -29,6 +30,7 @@ export const pestanas = [
 export const seccionesMas = {
   registro: [
     { ruta: '/historial', titulo: 'Historial', descripcion: 'Tus entrenamientos anteriores', icono: History },
+    { ruta: '/records', titulo: 'Récords', descripcion: 'Tus mejores marcas por ejercicio', icono: Trophy },
     { ruta: '/calendario', titulo: 'Calendario', descripcion: 'Tu actividad mes a mes', icono: CalendarDays },
     { ruta: '/cuerpo', titulo: 'Cuerpo', descripcion: 'Peso corporal y medidas', icono: Ruler },
     { ruta: '/habitos', titulo: 'Hábitos', descripcion: 'Agua, sueño y energía', icono: Sparkles },

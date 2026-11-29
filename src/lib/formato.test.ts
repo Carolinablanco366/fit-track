@@ -33,3 +33,13 @@ describe('tiempos', () => {
     expect(formatearSegundos(90)).toBe('1 min 30 s')
   })
 })
+
+describe('fechas', () => {
+  it('mes, fecha corta y numérica en español', async () => {
+    const { mesAnio, fechaCorta, fechaNumerica } = await import('./formato')
+    const d = new Date(2026, 10, 25)
+    expect(mesAnio(d)).toBe('Noviembre de 2026')
+    expect(fechaCorta(d)).toBe('Mié 25 nov')
+    expect(fechaNumerica(d)).toBe('25/11/2026')
+  })
+})

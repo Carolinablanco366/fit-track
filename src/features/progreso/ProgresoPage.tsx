@@ -1,14 +1,27 @@
-import { ChartLine } from 'lucide-react'
+import { ChartLine, History, Trophy } from 'lucide-react'
 
-import { Proximamente } from '../Proximamente'
+import { Card, EmptyState, ListGroup, ListItem, PageHeader, SectionTitle } from '../../components/ui'
 
 export function ProgresoPage() {
   return (
-    <Proximamente
-      titulo="Progreso"
-      icono={ChartLine}
-      mensaje="Tus estadísticas"
-      texto="Gráficos de fuerza, volumen y frecuencia por grupo muscular, junto con tus récords personales."
-    />
+    <>
+      <PageHeader titulo="Progreso" />
+      <div className="flex flex-col gap-5">
+        <ListGroup>
+          <ListItem a="/historial" icono={History} titulo="Historial" subtitulo="Tus entrenamientos anteriores" />
+          <ListItem a="/records" icono={Trophy} titulo="Récords personales" subtitulo="Tus mejores marcas por ejercicio" />
+        </ListGroup>
+        <section className="flex flex-col gap-3">
+          <SectionTitle>Estadísticas</SectionTitle>
+          <Card>
+            <EmptyState
+              icono={ChartLine}
+              titulo="Gráficos de progreso"
+              texto="Muy pronto: evolución de fuerza, volumen semanal y frecuencia por grupo muscular."
+            />
+          </Card>
+        </section>
+      </div>
+    </>
   )
 }

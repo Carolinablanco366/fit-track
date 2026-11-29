@@ -9,6 +9,10 @@ import { EntrenarPage } from '../features/entrenar/EntrenarPage'
 import { ResumenPage } from '../features/entrenar/ResumenPage'
 import { SesionPage } from '../features/entrenar/SesionPage'
 import { EstilosPage } from '../features/estilos/EstilosPage'
+import { EditarEntrenamientoPage } from '../features/historial/EditarEntrenamientoPage'
+import { EntrenamientoPage } from '../features/historial/EntrenamientoPage'
+import { HistorialPage } from '../features/historial/HistorialPage'
+import { RecordsPage } from '../features/historial/RecordsPage'
 import { InicioPage } from '../features/inicio/InicioPage'
 import { MasPage } from '../features/mas/MasPage'
 import { pantallasPendientes } from '../features/mas/SeccionesPendientes'
@@ -30,6 +34,10 @@ export const rutas: RouteObject[] = [
       { path: 'entrenar', element: <EntrenarPage /> },
       { path: 'progreso', element: <ProgresoPage /> },
       { path: 'entrenamiento/:id/resumen', element: <ResumenPage /> },
+      { path: 'historial', element: <HistorialPage /> },
+      { path: 'historial/:id', element: <EntrenamientoPage /> },
+      { path: 'historial/:id/editar', element: <EditarEntrenamientoPage /> },
+      { path: 'records', element: <RecordsPage /> },
       { path: 'mas', element: <MasPage /> },
       { path: 'estilos', element: <EstilosPage /> },
       { path: 'ejercicios', element: <EjerciciosPage /> },

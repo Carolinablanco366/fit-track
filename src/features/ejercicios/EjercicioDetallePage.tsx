@@ -7,6 +7,7 @@ import { BottomSheet, Button, Card, Chip, EmptyState, PageHeader, SectionTitle, 
 import { NOMBRE_EQUIPAMIENTO, NOMBRE_GRUPO, NOMBRE_MUSCULO, NOMBRE_REGISTRO, NOMBRE_TIPO } from '../../db/catalogos'
 import { db } from '../../db/db'
 import { eliminarEjercicioPropio } from '../../db/ejercicios'
+import { ProgresoEjercicio } from '../historial/ProgresoEjercicio'
 
 export function EjercicioDetallePage() {
   const { id = '' } = useParams()
@@ -102,6 +103,8 @@ export function EjercicioDetallePage() {
             </ul>
           </Card>
         )}
+
+        <ProgresoEjercicio ejercicioId={ejercicio.id} />
 
         {!ejercicio.archivado &&
           (propio ? (
