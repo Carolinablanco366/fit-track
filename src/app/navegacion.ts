@@ -39,7 +39,7 @@ export const seccionesMas = {
     { ruta: '/ejercicios', titulo: 'Ejercicios', descripcion: 'Biblioteca y ejercicios propios', icono: BookOpen },
   ],
   app: [
-    { ruta: '/ajustes', titulo: 'Ajustes', descripcion: 'Objetivo, descanso y respaldo', icono: Settings },
+    { ruta: '/ajustes', titulo: 'Ajustes', descripcion: 'Objetivos y copia de seguridad', icono: Settings },
     { ruta: '/estilos', titulo: 'Estilos', descripcion: 'Guía visual de componentes', icono: Palette },
   ],
 } satisfies Record<string, Destino[]>

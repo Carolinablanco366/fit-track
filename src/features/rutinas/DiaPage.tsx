@@ -1,9 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Dumbbell, Pencil, Plus, SearchX } from 'lucide-react'
+import { Check, Dumbbell, Pencil, Plus, SearchX } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 
 import { Button, Card, Chip, EmptyState, IconButton, PageHeader, SectionTitle, useToast } from '../../components/ui'
+import { obtenerAjustes } from '../../db/ajustes'
 import { NOMBRE_GRUPO } from '../../db/catalogos'
 import { actualizarDia, eliminarDia, moverEjercicioDelDia, quitarEjercicioDelDia } from '../../db/rutinas'
 import { formatearDiasSemana } from '../../lib/formato'
@@ -16,6 +17,7 @@ export function DiaPage() {
   const navigate = useNavigate()
   const { mostrar } = useToast()
   const datos = useLiveQuery(async () => (await cargarDia(rutinaId, diaId)) ?? null, [rutinaId, diaId])
+  const ajustes = useLiveQuery(() => obtenerAjustes(), [])
   const [editandoDia, setEditandoDia] = useState(false)
   const [ordenando, setOrdenando] = useState(false)
   const [seleccion, setSeleccion] = useState<EjercicioPlanificado | null>(null)
@@ -131,6 +133,7 @@ export function DiaPage() {
                 )
               })}
             </ol>
+            {ajustes && <Recomendacion cantidad={ejercicios.length} {...ajustes.ejerciciosPorDia} />}
             {!ordenando && (
               <Button icono={Plus} bloque onClick={irAAgregar}>
                 Agregar ejercicios
@@ -175,4 +178,21 @@ export function DiaPage() {
       />
     </>
   )
+}
+
+/** Recomendación de cantidad de ejercicios por día (configurable en Ajustes). */
+function Recomendacion({ cantidad, min, max }: { cantidad: number; min: number; max: number }) {
+  if (cantidad >= min && cantidad <= max) {
+    return (
+      <p className="-mt-1 inline-flex items-center justify-center gap-1.5 text-center text-pie text-logro">
+        <Check aria-hidden size={14} strokeWidth={2.25} />
+        {cantidad} ejercicios: dentro de tu recomendación de {min}–{max}
+      </p>
+    )
+  }
+  const texto =
+    cantidad < min
+      ? `Te recomendamos entre ${min} y ${max} ejercicios por día: ${min - cantidad === 1 ? 'falta 1' : `faltan ${min - cantidad}`}.`
+      : `Tenés ${cantidad} ejercicios: más de los ${max} recomendados por día.`
+  return <p className="-mt-1 text-center text-pie text-topo-texto">{texto}</p>
 }

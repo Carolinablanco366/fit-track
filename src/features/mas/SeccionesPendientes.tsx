@@ -14,10 +14,6 @@ const textos: Record<string, { mensaje: string; texto: string }> = {
     mensaje: 'Agua, sueño y energía',
     texto: 'Un registro diario simple para entender cómo te sentís y cómo rendís.',
   },
-  '/ajustes': {
-    mensaje: 'Ajustes',
-    texto: 'Objetivo semanal, descanso por defecto y copia de seguridad de tus datos.',
-  },
 }
 
 /** Genera las pantallas provisorias de las secciones de "Más". */

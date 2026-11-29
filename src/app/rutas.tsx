@@ -1,5 +1,6 @@
 import type { RouteObject } from 'react-router'
 
+import { AjustesPage } from '../features/ajustes/AjustesPage'
 import { AppLayout } from '../components/layout/AppLayout'
 import { EjercicioDetallePage } from '../features/ejercicios/EjercicioDetallePage'
 import { EjercicioFormPage } from '../features/ejercicios/EjercicioFormPage'
@@ -38,6 +39,7 @@ export const rutas: RouteObject[] = [
       { path: 'historial/:id', element: <EntrenamientoPage /> },
       { path: 'historial/:id/editar', element: <EditarEntrenamientoPage /> },
       { path: 'records', element: <RecordsPage /> },
+      { path: 'ajustes', element: <AjustesPage /> },
       { path: 'mas', element: <MasPage /> },
       { path: 'estilos', element: <EstilosPage /> },
       { path: 'ejercicios', element: <EjerciciosPage /> },

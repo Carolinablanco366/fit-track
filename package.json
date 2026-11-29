@@ -1,7 +1,7 @@
 {
   "name": "fit-by-caro",
   "private": true,
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "FIT BY CARO — registro de entrenamientos y progreso físico (PWA).",
   "type": "module",
   "scripts": {
