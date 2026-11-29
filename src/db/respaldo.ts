@@ -24,7 +24,7 @@ export const FORMATO_RESPALDO = 1
 export const TAMANO_MAXIMO = 50 * 1024 * 1024
 
 /** Metadatos propios del dispositivo: no viajan en la copia ni se pisan al importar. */
-const META_LOCAL = new Set(['ultimaCopia', 'recordatorioPospuesto'])
+const META_LOCAL = new Set(['ultimaCopia', 'recordatorioPospuesto', 'guiaInstalacionOculta'])
 
 /** Tablas en el orden en que se exportan (todas las de la base). */
 export const TABLAS = [

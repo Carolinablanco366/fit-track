@@ -184,7 +184,7 @@ export function DiaPage() {
 function Recomendacion({ cantidad, min, max }: { cantidad: number; min: number; max: number }) {
   if (cantidad >= min && cantidad <= max) {
     return (
-      <p className="-mt-1 inline-flex items-center justify-center gap-1.5 text-center text-pie text-logro">
+      <p className="-mt-1 inline-flex items-center justify-center gap-1.5 text-center text-pie text-logro-tinta">
         <Check aria-hidden size={14} strokeWidth={2.25} />
         {cantidad} ejercicios: dentro de tu recomendación de {min}–{max}
       </p>

@@ -1,62 +1,67 @@
 import type { RouteObject } from 'react-router'
 
-import { AjustesPage } from '../features/ajustes/AjustesPage'
 import { AppLayout } from '../components/layout/AppLayout'
-import { CalendarioPage } from '../features/calendario/CalendarioPage'
-import { CuerpoPage } from '../features/cuerpo/CuerpoPage'
-import { EjercicioDetallePage } from '../features/ejercicios/EjercicioDetallePage'
-import { EjercicioFormPage } from '../features/ejercicios/EjercicioFormPage'
-import { EjerciciosPage } from '../features/ejercicios/EjerciciosPage'
-import { AgregarASesionPage } from '../features/entrenar/AgregarASesionPage'
-import { EntrenarPage } from '../features/entrenar/EntrenarPage'
-import { ResumenPage } from '../features/entrenar/ResumenPage'
-import { SesionPage } from '../features/entrenar/SesionPage'
-import { EstilosPage } from '../features/estilos/EstilosPage'
-import { EditarEntrenamientoPage } from '../features/historial/EditarEntrenamientoPage'
-import { EntrenamientoPage } from '../features/historial/EntrenamientoPage'
-import { HabitosPage } from '../features/habitos/HabitosPage'
-import { HistorialPage } from '../features/historial/HistorialPage'
-import { ImportarPage } from '../features/respaldo/ImportarPage'
-import { RecordsPage } from '../features/historial/RecordsPage'
 import { InicioPage } from '../features/inicio/InicioPage'
-import { MasPage } from '../features/mas/MasPage'
-import { ProgresoPage } from '../features/progreso/ProgresoPage'
-import { AgregarEjerciciosPage } from '../features/rutinas/AgregarEjerciciosPage'
-import { DiaPage } from '../features/rutinas/DiaPage'
-import { RutinaPage } from '../features/rutinas/RutinaPage'
-import { RutinasPage } from '../features/rutinas/RutinasPage'
+import { ErrorDeRuta } from './PantallaError'
+import { Splash } from './Splash'
+
+/**
+ * Inicio se carga junto con la app; el resto de las pantallas se descarga
+ * cuando se abre por primera vez (y queda guardada para usar sin conexión).
+ */
+const pantalla = <T extends Record<string, React.ComponentType>>(cargar: () => Promise<T>, nombre: keyof T) => ({
+  lazy: async () => ({ Component: (await cargar())[nombre] }),
+})
 
 export const rutas: RouteObject[] = [
   {
     element: <AppLayout />,
+    hydrateFallbackElement: <Splash />,
+    errorElement: <ErrorDeRuta />,
     children: [
       { index: true, element: <InicioPage /> },
-      { path: 'rutinas', element: <RutinasPage /> },
-      { path: 'rutinas/:rutinaId', element: <RutinaPage /> },
-      { path: 'rutinas/:rutinaId/dias/:diaId', element: <DiaPage /> },
-      { path: 'rutinas/:rutinaId/dias/:diaId/agregar', element: <AgregarEjerciciosPage /> },
-      { path: 'entrenar', element: <EntrenarPage /> },
-      { path: 'progreso', element: <ProgresoPage /> },
-      { path: 'entrenamiento/:id/resumen', element: <ResumenPage /> },
-      { path: 'historial', element: <HistorialPage /> },
-      { path: 'historial/:id', element: <EntrenamientoPage /> },
-      { path: 'historial/:id/editar', element: <EditarEntrenamientoPage /> },
-      { path: 'records', element: <RecordsPage /> },
-      { path: 'ajustes', element: <AjustesPage /> },
-      { path: 'ajustes/importar', element: <ImportarPage /> },
-      { path: 'calendario', element: <CalendarioPage /> },
-      { path: 'cuerpo', element: <CuerpoPage /> },
-      { path: 'habitos', element: <HabitosPage /> },
-      { path: 'mas', element: <MasPage /> },
-      { path: 'estilos', element: <EstilosPage /> },
-      { path: 'ejercicios', element: <EjerciciosPage /> },
-      { path: 'ejercicios/nuevo', element: <EjercicioFormPage /> },
-      { path: 'ejercicios/:id', element: <EjercicioDetallePage /> },
-      { path: 'ejercicios/:id/editar', element: <EjercicioFormPage /> },
+      { path: 'rutinas', ...pantalla(() => import('../features/rutinas/RutinasPage'), 'RutinasPage') },
+      { path: 'rutinas/:rutinaId', ...pantalla(() => import('../features/rutinas/RutinaPage'), 'RutinaPage') },
+      { path: 'rutinas/:rutinaId/dias/:diaId', ...pantalla(() => import('../features/rutinas/DiaPage'), 'DiaPage') },
+      {
+        path: 'rutinas/:rutinaId/dias/:diaId/agregar',
+        ...pantalla(() => import('../features/rutinas/AgregarEjerciciosPage'), 'AgregarEjerciciosPage'),
+      },
+      { path: 'entrenar', ...pantalla(() => import('../features/entrenar/EntrenarPage'), 'EntrenarPage') },
+      { path: 'progreso', ...pantalla(() => import('../features/progreso/ProgresoPage'), 'ProgresoPage') },
+      { path: 'entrenamiento/:id/resumen', ...pantalla(() => import('../features/entrenar/ResumenPage'), 'ResumenPage') },
+      { path: 'historial', ...pantalla(() => import('../features/historial/HistorialPage'), 'HistorialPage') },
+      { path: 'historial/:id', ...pantalla(() => import('../features/historial/EntrenamientoPage'), 'EntrenamientoPage') },
+      {
+        path: 'historial/:id/editar',
+        ...pantalla(() => import('../features/historial/EditarEntrenamientoPage'), 'EditarEntrenamientoPage'),
+      },
+      { path: 'records', ...pantalla(() => import('../features/historial/RecordsPage'), 'RecordsPage') },
+      { path: 'ajustes', ...pantalla(() => import('../features/ajustes/AjustesPage'), 'AjustesPage') },
+      { path: 'ajustes/importar', ...pantalla(() => import('../features/respaldo/ImportarPage'), 'ImportarPage') },
+      { path: 'calendario', ...pantalla(() => import('../features/calendario/CalendarioPage'), 'CalendarioPage') },
+      { path: 'cuerpo', ...pantalla(() => import('../features/cuerpo/CuerpoPage'), 'CuerpoPage') },
+      { path: 'habitos', ...pantalla(() => import('../features/habitos/HabitosPage'), 'HabitosPage') },
+      { path: 'mas', ...pantalla(() => import('../features/mas/MasPage'), 'MasPage') },
+      { path: 'estilos', ...pantalla(() => import('../features/estilos/EstilosPage'), 'EstilosPage') },
+      { path: 'ejercicios', ...pantalla(() => import('../features/ejercicios/EjerciciosPage'), 'EjerciciosPage') },
+      { path: 'ejercicios/nuevo', ...pantalla(() => import('../features/ejercicios/EjercicioFormPage'), 'EjercicioFormPage') },
+      { path: 'ejercicios/:id', ...pantalla(() => import('../features/ejercicios/EjercicioDetallePage'), 'EjercicioDetallePage') },
+      { path: 'ejercicios/:id/editar', ...pantalla(() => import('../features/ejercicios/EjercicioFormPage'), 'EjercicioFormPage') },
       { path: '*', element: <InicioPage /> },
     ],
   },
   // Modo entrenamiento: pantalla completa, sin barra inferior.
-  { path: 'entrenamiento/:id', element: <SesionPage /> },
-  { path: 'entrenamiento/:id/agregar', element: <AgregarASesionPage /> },
+  {
+    path: 'entrenamiento/:id',
+    hydrateFallbackElement: <Splash />,
+    errorElement: <ErrorDeRuta />,
+    ...pantalla(() => import('../features/entrenar/SesionPage'), 'SesionPage'),
+  },
+  {
+    path: 'entrenamiento/:id/agregar',
+    hydrateFallbackElement: <Splash />,
+    errorElement: <ErrorDeRuta />,
+    ...pantalla(() => import('../features/entrenar/AgregarASesionPage'), 'AgregarASesionPage'),
+  },
 ]

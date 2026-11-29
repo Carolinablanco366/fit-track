@@ -2,10 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>FIT BY CARO</title>
     <meta name="description" content="Tus entrenamientos, tu progreso." />
     <meta name="theme-color" content="#F4F3F6" />
@@ -19,9 +16,111 @@
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Pantallas de arranque de iOS (generadas con scripts/generar-iconos.cjs) -->
+    <link rel="apple-touch-startup-image" href="/splash/arranque-375x667@2x.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/arranque-414x736@3x.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/arranque-375x812@3x.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/arranque-414x896@2x.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/arranque-414x896@3x.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/arranque-390x844@3x.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/arranque-428x926@3x.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/arranque-393x852@3x.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/arranque-430x932@3x.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/arranque-402x874@3x.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/arranque-440x956@3x.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/arranque-420x912@3x.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+
+    <!-- Pantalla de carga: se ve apenas se abre la app, antes del JavaScript. -->
+    <style>
+      .splash {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        background: linear-gradient(180deg, #ffffff 0%, #f4f3f6 55%, #eee7f0 100%);
+        font-family: 'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+        color: #2e2c32;
+        animation: splash-aparecer 400ms ease-out both;
+      }
+      .splash__marca {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 112px;
+        height: 112px;
+        border-radius: 26px;
+        background: linear-gradient(150deg, #efe6ee 0%, #d7c2d5 38%, #a89bb9 78%, #8e80a3 100%);
+        box-shadow: 0 1px 2px rgb(46 44 50 / 0.05), 0 14px 34px rgb(111 99 133 / 0.22);
+      }
+      .splash__anillo {
+        position: absolute;
+        width: 72px;
+        height: 72px;
+        fill: none;
+        stroke: rgb(255 255 255 / 0.28);
+        stroke-width: 8;
+        animation: splash-girar 1.4s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+      }
+      .splash__arco {
+        stroke: #fff;
+        stroke-linecap: round;
+        stroke-dasharray: 255 327;
+      }
+      .splash__monograma {
+        position: relative;
+        color: #fff;
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .splash__nombre {
+        margin: 0;
+        font-size: 15px;
+        letter-spacing: 0.22em;
+      }
+      .splash__nombre b {
+        font-weight: 800;
+      }
+      .splash__nombre span {
+        font-size: 0.7em;
+        letter-spacing: 0.28em;
+      }
+      @keyframes splash-girar {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes splash-aparecer {
+        from {
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .splash,
+        .splash__anillo {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="splash" role="status" aria-label="Cargando FIT BY CARO">
+        <div class="splash__marca" aria-hidden="true">
+          <svg class="splash__anillo" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" />
+            <circle cx="60" cy="60" r="52" class="splash__arco" />
+          </svg>
+          <span class="splash__monograma">FC</span>
+        </div>
+        <p class="splash__nombre" aria-hidden="true"><b>FIT</b> <span>BY</span> <b>CARO</b></p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

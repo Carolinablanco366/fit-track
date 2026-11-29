@@ -38,7 +38,7 @@ function FilaHistorial({ item }: { item: ItemHistorial }) {
         </span>
         {records > 0 && (
           <span
-            className="cifras inline-flex shrink-0 items-center gap-1 rounded-full bg-malva-50 px-2 py-1 text-pie font-semibold text-logro"
+            className="cifras inline-flex shrink-0 items-center gap-1 rounded-full bg-malva-50 px-2 py-1 text-pie font-semibold text-logro-tinta"
             aria-label={records === 1 ? '1 récord' : `${records} récords`}
           >
             <Trophy aria-hidden size={14} strokeWidth={2} />

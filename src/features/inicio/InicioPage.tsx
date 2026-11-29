@@ -13,6 +13,7 @@ import { NOMBRE_RECORD } from '../../db/records'
 import { cn } from '../../lib/cn'
 import { fechaLarga, fechaNumerica, formatearDuracion, formatearNumero } from '../../lib/formato'
 import { formatearMarca } from '../historial/consultas'
+import { GuiaInstalacion } from '../instalacion/GuiaInstalacion'
 import { AvisoCopia } from '../respaldo/AvisoCopia'
 import { cargarInicio, type DatosInicio } from './consultas'
 import { mensajeDelDia } from './mensajes'
@@ -39,6 +40,7 @@ function SemanaEnFila({ dias, hoy }: { dias: number[]; hoy: number }) {
           <li key={dia} className="flex flex-col items-center gap-1.5">
             <span className={cn('text-etiqueta', esHoy ? 'text-lavanda-tinta' : 'text-topo-texto')}>{letra}</span>
             <span
+              role="img"
               aria-label={`${NOMBRES_DIA[i]}${esHoy ? ' (hoy)' : ''}: ${entreno ? 'entrenaste' : dia > hoy ? 'por venir' : 'sin entrenamiento'}`}
               className={cn(
                 'grid size-9 place-items-center rounded-full transition-colors',
@@ -132,7 +134,7 @@ function HabitosHoy({ datos }: { datos: DatosInicio }) {
     <Card className="flex flex-col gap-3" aria-label="Hábitos de hoy">
       <SectionTitle
         accion={
-          <Link to="/habitos" className="text-pie font-semibold text-lavanda-tinta">
+          <Link to="/habitos" className="area-toque py-2 text-pie font-semibold text-lavanda-tinta">
             Ver todo
           </Link>
         }
@@ -220,6 +222,7 @@ export function InicioPage() {
     <div className="flex flex-col gap-5">
       {encabezado}
       {mensaje}
+      <GuiaInstalacion />
       <AvisoCopia />
 
       {enCurso && (
@@ -262,7 +265,7 @@ export function InicioPage() {
       <section className="flex flex-col gap-3">
         <SectionTitle
           accion={
-            <Link to="/calendario" className="text-pie font-semibold text-lavanda-tinta">
+            <Link to="/calendario" className="area-toque py-2 text-pie font-semibold text-lavanda-tinta">
               Ver calendario
             </Link>
           }

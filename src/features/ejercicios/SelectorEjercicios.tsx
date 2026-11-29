@@ -131,7 +131,7 @@ export function SelectorEjercicios({
 
         <p className="text-center text-pie text-topo-texto">
           ¿No está el que buscás?{' '}
-          <Link to="/ejercicios/nuevo" className="font-semibold text-lavanda-tinta underline-offset-2 active:underline">
+          <Link to="/ejercicios/nuevo" className="area-toque inline-block py-2 font-semibold text-lavanda-tinta underline-offset-2 active:underline">
             Crear ejercicio
           </Link>
         </p>

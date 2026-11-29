@@ -1,4 +1,5 @@
 import { ChevronLeft } from 'lucide-react'
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router'
 
 import { IconButton } from './IconButton'
@@ -13,6 +14,13 @@ type PageHeaderProps = {
 
 export function PageHeader({ titulo, antetitulo, volver, accion }: PageHeaderProps) {
   const navigate = useNavigate()
+  // Título de la pantalla en el selector de apps y para lectores de pantalla.
+  useEffect(() => {
+    document.title = `${titulo} · FIT BY CARO`
+    return () => {
+      document.title = 'FIT BY CARO'
+    }
+  }, [titulo])
   return (
     <header className="mb-5 flex flex-col gap-3">
       {(volver || accion) && (

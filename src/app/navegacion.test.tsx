@@ -18,19 +18,24 @@ describe('Navegación', () => {
   it('marca la pestaña activa', async () => {
     renderizarEn('/')
     await userEvent.click(screen.getByRole('link', { name: 'Rutinas' }))
-    expect(screen.getByRole('heading', { name: 'Rutinas' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Rutinas' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Rutinas' })).toHaveAttribute('aria-current', 'page')
   })
 
   it('desde Más se llega a cada sección y "Más" queda activa', async () => {
     renderizarEn('/mas')
-    await userEvent.click(screen.getByRole('link', { name: /Cuerpo/ }))
-    expect(screen.getByRole('heading', { name: 'Cuerpo' })).toBeInTheDocument()
+    await userEvent.click(await screen.findByRole('link', { name: /Cuerpo/ }))
+    expect(await screen.findByRole('heading', { name: 'Cuerpo' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Más' })).toHaveAttribute('aria-current', 'page')
   })
 
-  it('la guía de estilos renderiza sin errores', () => {
+  it('la guía de estilos renderiza sin errores', async () => {
     renderizarEn('/estilos')
-    expect(screen.getByRole('heading', { name: 'Estilos' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Estilos' })).toBeInTheDocument()
+  })
+
+  it('una ruta que no existe lleva al inicio', async () => {
+    renderizarEn('/no-existe')
+    expect(await screen.findByRole('heading', { name: 'Hola, Caro' })).toBeInTheDocument()
   })
 })

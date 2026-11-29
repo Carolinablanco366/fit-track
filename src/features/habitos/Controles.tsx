@@ -18,7 +18,7 @@ export function ControlAgua({ fecha, aguaMl, metaMl }: { fecha: string; aguaMl: 
         <p className="cifras text-[1.375rem] leading-7 font-bold">
           {litros(aguaMl)} <span className="text-pie font-medium text-topo-texto">/ {litros(metaMl)}</span>
         </p>
-        {aguaMl >= metaMl && <span className="text-pie font-semibold text-logro">¡Meta cumplida!</span>}
+        {aguaMl >= metaMl && <span className="text-pie font-semibold text-logro-tinta">¡Meta cumplida!</span>}
       </div>
       <ProgressBar valor={aguaMl} maximo={metaMl} etiqueta="Agua del día" />
       <div
@@ -37,7 +37,7 @@ export function ControlAgua({ fecha, aguaMl, metaMl }: { fecha: string; aguaMl: 
               aria-pressed={lleno}
               onClick={() => void guardarHabitos(fecha, { aguaMl: (i + 1 === llenos ? i : i + 1) * VASO_ML })}
               className={cn(
-                'grid aspect-square max-h-11 w-full place-items-center rounded-interno transition-colors duration-150 active:scale-95',
+                'area-toque-justa grid aspect-square max-h-11 w-full place-items-center rounded-interno transition-colors duration-150 active:scale-95',
                 lleno ? 'bg-lavanda-50 text-lavanda-tinta' : 'bg-niebla/50 text-topo',
               )}
             >

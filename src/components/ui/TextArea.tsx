@@ -24,7 +24,7 @@ export function TextArea({ etiqueta, ayuda, error, className, id, rows = 4, ...p
         aria-describedby={error || ayuda ? idDescripcion : undefined}
         className={cn(
           'resize-none rounded-interno bg-blanco px-4 py-3 font-medium text-carbon ring-1 ring-niebla ring-inset',
-          'placeholder:text-topo transition-shadow duration-200 ease-suave',
+          'placeholder:text-topo-texto transition-shadow duration-200 ease-suave',
           'outline-none focus:ring-2 focus:ring-lavanda',
           error && 'ring-alerta focus:ring-alerta',
         )}

@@ -28,7 +28,7 @@ export function TarjetaGrafico({ titulo, subtitulo, tabla, controles, children }
           onClick={() => setComoTabla((t) => !t)}
           aria-pressed={comoTabla}
           aria-label={comoTabla ? `Ver ${titulo.toLowerCase()} como gráfico` : `Ver ${titulo.toLowerCase()} como tabla`}
-          className="grid size-9 shrink-0 place-items-center rounded-full text-topo-texto active:bg-niebla/60"
+          className="area-toque grid size-9 shrink-0 place-items-center rounded-full text-topo-texto active:bg-niebla/60"
         >
           {comoTabla ? <ChartColumn aria-hidden size={18} strokeWidth={1.75} /> : <Table aria-hidden size={18} strokeWidth={1.75} />}
         </button>

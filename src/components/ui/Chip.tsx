@@ -22,7 +22,7 @@ export function Chip({ children, seleccionado = false, onClick, className }: Chi
       onClick={onClick}
       className={cn(
         base,
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavanda-tinta',
+        'area-toque focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavanda-tinta',
         seleccionado
           ? 'bg-malva text-carbon'
           : 'bg-blanco text-carbon ring-1 ring-niebla ring-inset active:bg-fondo',

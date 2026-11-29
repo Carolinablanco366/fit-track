@@ -6,7 +6,6 @@ import {
   History,
   House,
   ListChecks,
-  Palette,
   Play,
   Ruler,
   Settings,
@@ -40,7 +39,6 @@ export const seccionesMas = {
   ],
   app: [
     { ruta: '/ajustes', titulo: 'Ajustes', descripcion: 'Objetivos y copia de seguridad', icono: Settings },
-    { ruta: '/estilos', titulo: 'Estilos', descripcion: 'Guía visual de componentes', icono: Palette },
   ],
 } satisfies Record<string, Destino[]>
 

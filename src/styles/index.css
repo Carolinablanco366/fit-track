@@ -23,6 +23,8 @@
   --color-topo-texto: #6e6662;
   --color-alerta: #a8606c;
   --color-logro: #8a9a92;
+  /* Versión para texto del verde salvia (contraste AA sobre blanco y malva 50). */
+  --color-logro-tinta: #5f6f67;
 
   /* Tipografía: Manrope en toda la interfaz */
   --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -114,6 +116,21 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Toques inmediatos: sin demora ni zoom por doble toque en controles. */
+  a,
+  button,
+  input,
+  label,
+  select,
+  textarea,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
   /* iOS hace zoom en inputs menores a 16px */
   input,
   select,
@@ -141,4 +158,27 @@
 }
 @utility pb-seguro {
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/*
+ * Amplía el área táctil de controles chicos hasta ~44 pt (recomendación de
+ * Apple) sin cambiar cómo se ven.
+ */
+@utility area-toque {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
+}
+
+/* Variante para controles muy juntos: amplía solo hasta la mitad del espacio entre ellos. */
+@utility area-toque-justa {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+  }
 }

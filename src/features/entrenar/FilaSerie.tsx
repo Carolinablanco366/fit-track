@@ -91,7 +91,7 @@ export function FilaSerie({ serie, etiqueta, anterior, objetivo, registro, desca
   const campo = (error: boolean) =>
     cn(
       'cifras h-11 w-full min-w-0 rounded-interno bg-fondo text-center text-[1.0625rem]! font-semibold text-carbon outline-none',
-      'placeholder:font-medium placeholder:text-topo focus:bg-blanco focus:ring-2 focus:ring-lavanda',
+      'placeholder:font-medium placeholder:text-topo-texto focus:bg-blanco focus:ring-2 focus:ring-lavanda',
       hecha && 'bg-blanco/70',
       error && 'ring-2 ring-alerta',
     )
@@ -109,7 +109,7 @@ export function FilaSerie({ serie, etiqueta, anterior, objetivo, registro, desca
         onClick={onTocarNumero}
         aria-label={`Opciones de la ${nombre}`}
         className={cn(
-          'cifras grid size-8 place-items-center rounded-full text-pie font-bold',
+          'area-toque cifras grid size-8 place-items-center rounded-full text-pie font-bold',
           etiqueta === 'C' ? 'bg-malva-50 text-topo-texto' : 'text-lavanda-tinta',
         )}
       >

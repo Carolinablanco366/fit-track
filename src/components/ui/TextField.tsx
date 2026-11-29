@@ -23,7 +23,7 @@ export function TextField({ etiqueta, ayuda, error, className, id, ...props }: T
         aria-describedby={error || ayuda ? idDescripcion : undefined}
         className={cn(
           'h-12 rounded-interno bg-blanco px-4 font-medium text-carbon ring-1 ring-niebla ring-inset',
-          'placeholder:text-topo transition-shadow duration-200 ease-suave',
+          'placeholder:text-topo-texto transition-shadow duration-200 ease-suave',
           'outline-none focus:ring-2 focus:ring-lavanda',
           error && 'ring-alerta focus:ring-alerta',
         )}

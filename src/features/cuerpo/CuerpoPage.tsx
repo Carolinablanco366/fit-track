@@ -221,7 +221,7 @@ export function CuerpoPage() {
                       type="button"
                       aria-label={`Eliminar registros del ${fechaNumerica(aFecha(f))}`}
                       onClick={() => setHoja({ fecha: f })}
-                      className="grid size-9 shrink-0 place-items-center rounded-full text-topo-texto active:bg-niebla/60"
+                      className="area-toque grid size-9 shrink-0 place-items-center rounded-full text-topo-texto active:bg-niebla/60"
                     >
                       <Trash2 aria-hidden size={16} strokeWidth={1.75} />
                     </button>

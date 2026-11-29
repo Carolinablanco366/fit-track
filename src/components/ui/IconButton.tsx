@@ -40,6 +40,7 @@ export function IconButton({
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavanda-tinta',
         'disabled:pointer-events-none disabled:opacity-40',
         variantes[variante],
+        tamano < 44 && 'area-toque',
         className,
       )}
       style={{ width: tamano, height: tamano, ...style }}

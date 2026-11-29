@@ -50,7 +50,7 @@ export function TarjetaEjercicio({ entrenamientoId, datos, onError }: TarjetaEje
           type="button"
           aria-label={`Opciones de ${nombre}`}
           onClick={() => setHoja('opciones')}
-          className="-mt-1 -mr-1 grid size-9 shrink-0 place-items-center rounded-full text-topo-texto active:bg-niebla/60"
+          className="area-toque -mt-1 -mr-1 grid size-9 shrink-0 place-items-center rounded-full text-topo-texto active:bg-niebla/60"
         >
           <Ellipsis aria-hidden size={20} strokeWidth={1.75} />
         </button>

@@ -3,6 +3,7 @@ import { useState } from 'react'
 
 import { Card, NumberStepper, OptionGroup, PageHeader, SectionTitle } from '../../components/ui'
 import { guardarAjustes, obtenerAjustes, type Ajustes } from '../../db/ajustes'
+import { EstadoInstalacion } from '../instalacion/GuiaInstalacion'
 import { SeccionRespaldo } from '../respaldo/SeccionRespaldo'
 
 type Rango = { min: number; max: number }
@@ -112,6 +113,15 @@ function FormAjustes({ inicial }: { inicial: Ajustes }) {
         </section>
 
         <SeccionRespaldo />
+
+        <section className="flex flex-col gap-3" aria-label="Instalación">
+          <SectionTitle>Instalación</SectionTitle>
+          <Card>
+            <EstadoInstalacion />
+          </Card>
+        </section>
+
+        <p className="cifras text-center text-pie text-topo-texto">FIT BY CARO · versión {__APP_VERSION__}</p>
       </div>
     </>
   )

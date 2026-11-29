@@ -71,7 +71,7 @@ function DetalleDia({ fecha, datos, ejerciciosPor }: { fecha: string; datos?: Di
                   <span className="truncate text-pie text-topo-texto">{(ejerciciosPor.get(entrenamiento.id) ?? []).join(' · ')}</span>
                 </span>
                 {records > 0 && (
-                  <span className="cifras inline-flex shrink-0 items-center gap-1 text-pie font-semibold text-logro" aria-label={plural(records, 'récord', 'récords')}>
+                  <span className="cifras inline-flex shrink-0 items-center gap-1 text-pie font-semibold text-logro-tinta" aria-label={plural(records, 'récord', 'récords')}>
                     <Trophy aria-hidden size={14} strokeWidth={2} />
                     {records}
                   </span>
@@ -113,7 +113,7 @@ function DetalleDia({ fecha, datos, ejerciciosPor }: { fecha: string; datos?: Di
         <div className="flex flex-col gap-2">
           <SectionTitle
             accion={
-              <Link to={`/habitos?fecha=${fecha}`} className="text-pie font-semibold text-lavanda-tinta">
+              <Link to={`/habitos?fecha=${fecha}`} className="area-toque py-2 text-pie font-semibold text-lavanda-tinta">
                 {h ? 'Editar' : 'Registrar'}
               </Link>
             }
@@ -238,7 +238,7 @@ export function CalendarioPage() {
                           className={cn(
                             'relative grid aspect-square w-full place-items-center rounded-interno transition duration-150 active:scale-95',
                             'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-lavanda-tinta',
-                            futuro ? 'bg-transparent text-topo' : TONOS[nivel],
+                            futuro ? 'bg-transparent text-topo-texto' : TONOS[nivel],
                             esHoy && 'ring-2 ring-lavanda-tinta ring-inset',
                             activo && 'shadow-suave ring-2 ring-carbon ring-inset',
                           )}
