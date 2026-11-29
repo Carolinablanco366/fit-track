@@ -159,7 +159,7 @@ describe('Duplicar y eliminar rutinas', () => {
 
   it('archiva una rutina con entrenamientos para conservar el historial', async () => {
     const r = await crearRutina({ nombre: 'Con historial' }, base)
-    await base.entrenamientos.add({ id: 'e1', inicio: Date.now(), estado: 'terminado', rutinaId: r.id })
+    await base.entrenamientos.add({ id: 'e1', titulo: 'Día A', inicio: Date.now(), estado: 'terminado', rutinaId: r.id })
     expect(await eliminarRutina(r.id, base)).toBe('archivada')
     expect(await base.rutinas.get(r.id)).toMatchObject({ archivada: true, activa: false })
     await expect(agregarDia(r.id, { nombre: 'X', grupos: [] }, base)).rejects.toThrow('La rutina no existe')

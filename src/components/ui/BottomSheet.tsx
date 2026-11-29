@@ -15,6 +15,12 @@ type BottomSheetProps = {
 export function BottomSheet({ abierto, onCerrar, titulo, children }: BottomSheetProps) {
   const idTitulo = useId()
   const panel = useRef<HTMLDivElement>(null)
+  // Guardar la función en una ref evita reiniciar el efecto (y robar el foco)
+  // cada vez que la pantalla de fondo se vuelve a dibujar.
+  const cerrarRef = useRef(onCerrar)
+  useEffect(() => {
+    cerrarRef.current = onCerrar
+  })
 
   useEffect(() => {
     if (!abierto) return
@@ -24,7 +30,7 @@ export function BottomSheet({ abierto, onCerrar, titulo, children }: BottomSheet
     panel.current?.focus()
 
     const alPresionar = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCerrar()
+      if (e.key === 'Escape') cerrarRef.current()
     }
     document.addEventListener('keydown', alPresionar)
     return () => {
@@ -32,7 +38,7 @@ export function BottomSheet({ abierto, onCerrar, titulo, children }: BottomSheet
       document.body.style.overflow = overflow
       anterior?.focus()
     }
-  }, [abierto, onCerrar])
+  }, [abierto])
 
   if (!abierto) return null
 

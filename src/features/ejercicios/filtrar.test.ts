@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { BIBLIOTECA } from '../../db/biblioteca/ejercicios'
 import type { Ejercicio } from '../../db/tipos'
 import { normalizar } from '../../lib/texto'
-import { FILTROS_INICIALES, filtrarEjercicios } from './filtrar'
+import { FILTROS_INICIALES, filtrarEjercicios, gruposSugeridos } from './filtrar'
 
 const lista: Ejercicio[] = BIBLIOTECA.map(({ clave, ...e }) => ({
   ...e,
@@ -46,5 +46,17 @@ describe('filtrarEjercicios', () => {
     expect(
       nombres(filtrarEjercicios(lista, { ...FILTROS_INICIALES, texto: 'hip', origen: 'biblioteca', grupo: 'gluteos' })),
     ).not.toContain('Mi hip thrust')
+  })
+})
+
+describe('gruposSugeridos', () => {
+  it('suma abductores a cualquier día de pierna', () => {
+    expect(gruposSugeridos(['gluteos', 'isquiotibiales']).sort()).toEqual(['abductores', 'gluteos', 'isquiotibiales'])
+    expect(gruposSugeridos(['cuadriceps'])).toContain('abductores')
+    expect(gruposSugeridos(['gemelos'])).toContain('abductores')
+  })
+  it('no cambia los días que no son de pierna', () => {
+    expect(gruposSugeridos(['espalda', 'hombros'])).toEqual(['espalda', 'hombros'])
+    expect(gruposSugeridos([])).toEqual([])
   })
 })

@@ -1,10 +1,13 @@
+import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useLocation } from 'react-router'
 
 import { pestanas, rutasMas } from '../../app/navegacion'
+import { obtenerEnCurso } from '../../db/entrenamientos'
 import { cn } from '../../lib/cn'
 
 export function BottomTabBar() {
   const { pathname } = useLocation()
+  const enCurso = useLiveQuery(async () => !!(await obtenerEnCurso()), [])
 
   const estaActiva = (ruta: string) => {
     if (ruta === '/') return pathname === '/'
@@ -26,15 +29,21 @@ export function BottomTabBar() {
               <li key={ruta} className="flex justify-center">
                 <Link
                   to={ruta}
-                  aria-label={titulo}
+                  aria-label={enCurso ? `${titulo} (entrenamiento en curso)` : titulo}
                   aria-current={activa ? 'page' : undefined}
                   className={cn(
-                    '-mt-6 grid size-14 place-items-center rounded-full bg-lavanda text-carbon shadow-suave ring-4 ring-blanco',
+                    'relative -mt-6 grid size-14 place-items-center rounded-full bg-lavanda text-carbon shadow-suave ring-4 ring-blanco',
                     'transition duration-200 ease-suave active:scale-95 active:bg-lavanda-600',
                     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavanda-tinta',
                   )}
                 >
                   <Icono aria-hidden size={24} strokeWidth={1.75} className="translate-x-px" />
+                  {enCurso && (
+                    <span
+                      aria-hidden
+                      className="absolute top-0.5 right-0.5 size-3.5 animate-pulse rounded-full bg-malva ring-2 ring-blanco"
+                    />
+                  )}
                 </Link>
               </li>
             )

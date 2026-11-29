@@ -21,3 +21,15 @@ describe('formato', () => {
     expect(fechaLarga(new Date(2026, 10, 29))).toBe('Domingo, 29 de noviembre')
   })
 })
+
+describe('tiempos', () => {
+  it('formatea cronómetro, duración y segundos', async () => {
+    const { formatearCronometro, formatearDuracion, formatearSegundos } = await import('./formato')
+    expect(formatearCronometro(75)).toBe('1:15')
+    expect(formatearCronometro(3725)).toBe('1:02:05')
+    expect(formatearDuracion(20)).toBe('Menos de 1 min')
+    expect(formatearDuracion(2700)).toBe('45 min')
+    expect(formatearDuracion(4500)).toBe('1 h 15 min')
+    expect(formatearSegundos(90)).toBe('1 min 30 s')
+  })
+})

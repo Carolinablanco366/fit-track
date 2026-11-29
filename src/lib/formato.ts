@@ -40,3 +40,22 @@ export function formatearDiasSemana(dias: number[] | undefined): string {
     .map((d) => DIAS_SEMANA_CORTOS[d - 1])
     .join(' · ')
 }
+
+/** 75 → "1:15", 3725 → "1:02:05" */
+export function formatearCronometro(segundos: number): string {
+  const s = Math.max(0, Math.floor(segundos))
+  const h = Math.floor(s / 3600)
+  const m = Math.floor((s % 3600) / 60)
+  const r = String(s % 60).padStart(2, '0')
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`
+}
+
+/** 2700 → "45 min", 4500 → "1 h 15 min" */
+export function formatearDuracion(segundos: number): string {
+  if (segundos < 60) return 'Menos de 1 min'
+  const min = Math.round(segundos / 60)
+  if (min < 60) return `${min} min`
+  const h = Math.floor(min / 60)
+  const m = min % 60
+  return m === 0 ? `${h} h` : `${h} h ${m} min`
+}

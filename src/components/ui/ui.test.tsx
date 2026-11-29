@@ -84,3 +84,27 @@ describe('BottomSheet', () => {
     expect(onCerrar).toHaveBeenCalledTimes(2)
   })
 })
+
+describe('BottomSheet y foco', () => {
+  it('no pierde el foco del campo cuando la pantalla de fondo se vuelve a dibujar', async () => {
+    function Contador() {
+      const [n, setN] = useState(0)
+      return (
+        <>
+          <button onClick={() => setN(n + 1)}>Redibujar {n}</button>
+          <BottomSheet abierto onCerrar={() => {}} titulo="Notas">
+            <textarea aria-label="Texto" />
+          </BottomSheet>
+        </>
+      )
+    }
+    render(<Contador />)
+    const campo = screen.getByLabelText('Texto')
+    await userEvent.type(campo, 'Ho')
+    // Redibujar sin mover el foco (como hace el cronómetro).
+    screen.getByRole('button', { name: /Redibujar/ }).click()
+    await userEvent.type(campo, 'la', { skipClick: true })
+    expect(campo).toHaveValue('Hola')
+    expect(campo).toHaveFocus()
+  })
+})

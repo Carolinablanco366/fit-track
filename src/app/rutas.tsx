@@ -4,7 +4,10 @@ import { AppLayout } from '../components/layout/AppLayout'
 import { EjercicioDetallePage } from '../features/ejercicios/EjercicioDetallePage'
 import { EjercicioFormPage } from '../features/ejercicios/EjercicioFormPage'
 import { EjerciciosPage } from '../features/ejercicios/EjerciciosPage'
+import { AgregarASesionPage } from '../features/entrenar/AgregarASesionPage'
 import { EntrenarPage } from '../features/entrenar/EntrenarPage'
+import { ResumenPage } from '../features/entrenar/ResumenPage'
+import { SesionPage } from '../features/entrenar/SesionPage'
 import { EstilosPage } from '../features/estilos/EstilosPage'
 import { InicioPage } from '../features/inicio/InicioPage'
 import { MasPage } from '../features/mas/MasPage'
@@ -26,6 +29,7 @@ export const rutas: RouteObject[] = [
       { path: 'rutinas/:rutinaId/dias/:diaId/agregar', element: <AgregarEjerciciosPage /> },
       { path: 'entrenar', element: <EntrenarPage /> },
       { path: 'progreso', element: <ProgresoPage /> },
+      { path: 'entrenamiento/:id/resumen', element: <ResumenPage /> },
       { path: 'mas', element: <MasPage /> },
       { path: 'estilos', element: <EstilosPage /> },
       { path: 'ejercicios', element: <EjerciciosPage /> },
@@ -36,4 +40,7 @@ export const rutas: RouteObject[] = [
       { path: '*', element: <InicioPage /> },
     ],
   },
+  // Modo entrenamiento: pantalla completa, sin barra inferior.
+  { path: 'entrenamiento/:id', element: <SesionPage /> },
+  { path: 'entrenamiento/:id/agregar', element: <AgregarASesionPage /> },
 ]

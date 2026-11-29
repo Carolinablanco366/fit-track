@@ -1,10 +1,11 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Dumbbell } from 'lucide-react'
+import { Dumbbell, Play } from 'lucide-react'
 import { useNavigate } from 'react-router'
 
 import { Logo } from '../../app/Logo'
 import { Button, Card, EmptyState, ProgressRing, SectionTitle } from '../../components/ui'
 import { db } from '../../db/db'
+import { obtenerEnCurso } from '../../db/entrenamientos'
 import { fechaLarga } from '../../lib/formato'
 
 const OBJETIVO_SEMANAL = 4
@@ -12,6 +13,7 @@ const OBJETIVO_SEMANAL = 4
 export function InicioPage() {
   const navigate = useNavigate()
   const realizados = 0
+  const enCurso = useLiveQuery(async () => (await obtenerEnCurso()) ?? null, [])
   const activa = useLiveQuery(
     async () => (await db.rutinas.filter((r) => !!r.activa && !r.archivada).first()) ?? null,
     [],
@@ -26,6 +28,21 @@ export function InicioPage() {
         </div>
         <Logo className="mt-1 text-[0.6875rem]" />
       </header>
+
+      {enCurso && (
+        <Card className="flex items-center gap-3 ring-2 ring-malva">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-lavanda-50 text-lavanda-tinta">
+            <Play aria-hidden size={18} strokeWidth={1.75} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-etiqueta uppercase text-lavanda-tinta">Entrenamiento en curso</p>
+            <p className="truncate font-semibold">{enCurso.titulo}</p>
+          </div>
+          <Button tamano="sm" onClick={() => navigate(`/entrenamiento/${enCurso.id}`)}>
+            Continuar
+          </Button>
+        </Card>
+      )}
 
       <Card variante="destacada" className="flex items-center gap-5">
         <ProgressRing valor={realizados} maximo={OBJETIVO_SEMANAL} etiqueta="Objetivo semanal" tamano={112}>

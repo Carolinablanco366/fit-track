@@ -134,14 +134,29 @@ export type EjercicioDia = {
   notas?: string
 }
 
+/** Objetivo de un ejercicio copiado de la rutina al empezar (no cambia si luego se edita la rutina). */
+export type ObjetivoEjercicio = {
+  repsMin?: number
+  repsMax?: number
+  duracionSeg?: number
+  descansoSeg?: number
+  notas?: string
+}
+
 export type Entrenamiento = {
   id: string
+  /** "Día A · Glúteos" o "Entrenamiento libre": se conserva aunque se borre la rutina. */
+  titulo: string
   inicio: number
   fin?: number
   estado: 'en-curso' | 'terminado'
   rutinaId?: string
   diaId?: string
   notas?: string
+  /** Objetivos por ejercicio (clave: ejercicioId). */
+  objetivos?: Record<string, ObjetivoEjercicio>
+  /** Descanso en marcha: se guarda para que sobreviva si iOS cierra la app. */
+  descanso?: { inicio: number; fin: number }
 }
 
 export type Serie = {

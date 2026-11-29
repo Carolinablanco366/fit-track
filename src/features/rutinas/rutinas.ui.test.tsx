@@ -53,8 +53,10 @@ describe('Rutinas', () => {
     expect(await screen.findByRole('button', { name: 'Grupos del día' })).toHaveAttribute('aria-pressed', 'true')
     const disponibles = within(screen.getByRole('list', { name: 'Ejercicios disponibles' }))
     for (const fila of disponibles.getAllByRole('button')) {
-      expect(fila.textContent).toMatch(/Glúteos|Isquiotibiales/)
+      expect(fila.textContent).toMatch(/Glúteos|Isquiotibiales|Abductores/)
     }
+    // Día de pierna: las abducciones aparecen aunque no se haya marcado Abductores.
+    expect(disponibles.getByRole('button', { name: /^Abducción de cadera en máquina/ })).toBeInTheDocument()
     await u.click(disponibles.getByRole('button', { name: /^Hip thrust con barra/ }))
     await u.click(disponibles.getByRole('button', { name: /^Sentadilla búlgara/ }))
     await u.click(disponibles.getByRole('button', { name: /^Curl femoral tumbado/ }))

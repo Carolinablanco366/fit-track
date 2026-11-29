@@ -30,3 +30,16 @@ export function filtrarEjercicios(lista: Ejercicio[], filtros: Filtros): Ejercic
     )
     .sort((a, b) => orden.compare(a.nombre, b.nombre))
 }
+
+/** Grupos que cuentan como "día de pierna". */
+export const GRUPOS_PIERNA: readonly GrupoMuscular[] = ['gluteos', 'cuadriceps', 'isquiotibiales', 'aductores', 'gemelos']
+
+/**
+ * Grupos que se sugieren para un día: los elegidos y, si es un día de pierna,
+ * también abductores (las abducciones se hacen en todos los días de pierna).
+ */
+export function gruposSugeridos(grupos: readonly GrupoMuscular[]): GrupoMuscular[] {
+  const resultado = new Set(grupos)
+  if (grupos.some((g) => GRUPOS_PIERNA.includes(g))) resultado.add('abductores')
+  return [...resultado]
+}
