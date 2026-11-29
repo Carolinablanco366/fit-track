@@ -8,6 +8,7 @@ Es una PWA instalable en iPhone, funciona sin conexión y guarda todo localmente
 - React + TypeScript (modo estricto) + Vite
 - Tailwind CSS v4 con tokens de diseño propios (`src/styles/index.css`)
 - Tipografía Manrope (incluida en la app, funciona sin conexión)
+- React Router · íconos Lucide
 - PWA con `vite-plugin-pwa`
 - Vitest + Testing Library · oxlint
 
