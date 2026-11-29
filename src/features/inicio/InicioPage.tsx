@@ -258,7 +258,15 @@ export function InicioPage() {
       </Card>
 
       <section className="flex flex-col gap-3">
-        <SectionTitle>Esta semana</SectionTitle>
+        <SectionTitle
+          accion={
+            <Link to="/calendario" className="text-pie font-semibold text-lavanda-tinta">
+              Ver calendario
+            </Link>
+          }
+        >
+          Esta semana
+        </SectionTitle>
         <SemanaEnFila dias={actual.diasEntrenados} hoy={diaDeSemana(hoy)} />
       </section>
 
